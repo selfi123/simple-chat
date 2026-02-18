@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personal Friend</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="title">Personal Friend</div>
+        <div class="actions">
+          <button id="clearBtn" class="btn btn-secondary" type="button">Clear</button>
+        </div>
+      </header>
+
+      <main id="chat" class="chat" aria-label="Chat messages">
+        {% for m in messages %}
+          <div class="row {{ 'row-right' if m.role == 'user' else 'row-left' }}">
+            <div class="bubble {{ 'bubble-user' if m.role == 'user' else 'bubble-ai' }}">
+              <div class="content">{{ m.content }}</div>
+              <div class="meta">
+                <span class="role">{{ 'You' if m.role == 'user' else 'Gemini' }}</span>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </main>
+
+      <footer class="composer">
+        <form id="composerForm" class="composer-form" autocomplete="off">
+          <input
+            id="messageInput"
+            class="composer-input"
+            type="text"
+            placeholder="Message Gemini…"
+            aria-label="Message input"
+          />
+          <button id="sendBtn" class="btn btn-primary" type="submit">Send</button>
+        </form>
+        <div id="status" class="status" aria-live="polite"></div>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
