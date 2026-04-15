@@ -70,7 +70,7 @@ def save_message(role: str, content: str):
 
 
 def gemini_reply(history, user_text: str) -> str:
-    api_key ="AIzaSyAEwzwBQ3LsDjNGYW7gdZcolDS2riqZNUA"
+    api_key ="aapi key here"
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY environment variable.")
 
